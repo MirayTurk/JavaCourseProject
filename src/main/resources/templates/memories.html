@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>projectWorldDiary - Memories</title>
+</head>
+<body>
+    <a th:href="@{/journeys}">Journeys</a> | 
+    <a th:href="@{/memories}">Memories</a>
+    <hr>
+
+    <h1>My Memories</h1>
+
+    <a th:href="@{/memories/add}">+ Add New Memory</a>
+    <hr>
+
+    <div th:if="${#lists.isEmpty(memories)}">
+        <p>No memories added yet.</p>
+    </div>
+
+    <ul>
+        <li th:each="memory : ${memories}">
+            <strong th:text="${memory.title}">Memory Title</strong> 
+            (Date: <span th:text="${memory.memoryDate}"></span>)
+            <br>
+            <span th:text="${memory.description}">Description</span>
+            <br>
+            <img th:if="${memory.photoUrl != null and !memory.photoUrl.isEmpty()}" 
+                 th:src="${memory.photoUrl}" alt="Memory Photo" width="300" />
+            <br>
+            <a th:href="@{/memories/delete/{id}(id=${memory.id})}" 
+               onclick="return confirm('Are you sure you want to delete this memory?');">
+               [Delete Memory]
+            </a>
+            <br><br>
+        </li>
+    </ul>
+
+</body>
+</html>

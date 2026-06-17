@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>projectWorldDiary - Journeys</title>
+</head>
+<body>
+	<a th:href="@{/journeys}">Journeys</a> | 
+    <a th:href="@{/memories}">Memories</a>
+    <h1>My Journeys</h1>
+   
+    <a href="/journeys/add">Add New Journey</a>
+    
+    <hr>
+    <ul>
+        <li th:each="journey : ${journeys}">
+            <strong th:text="${journey.title}">Journey Title</strong>
+            (Start Date: <span th:text="${journey.startDate}"></span>)
+        </li>
+    </ul>
+
+</body>
+</html>

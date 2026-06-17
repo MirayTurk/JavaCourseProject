@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>projectWorldDiary - Add Memory</title>
+</head>
+<body>
+    <a th:href="@{/journeys}">Journeys</a> | 
+    <a th:href="@{/memories}">Memories</a>
+    <hr>
+
+    <h2>Add New Memory</h2>
+    
+    <form th:action="@{/memories/save}" th:object="${memory}" method="post">
+        <p>
+            <label>Title:</label><br>
+            <input type="text" th:field="*{title}" required 
+                   oninvalid="this.setCustomValidity('Please enter a title')" 
+                   oninput="this.setCustomValidity('')" />
+        </p>
+        <p>
+            <label>Date:</label><br>
+            <input type="date" th:field="*{memoryDate}" required 
+                   oninvalid="this.setCustomValidity('Please select a date')" 
+                   oninput="this.setCustomValidity('')" />
+        </p>
+        <p>
+            <label>Image Link (URL):</label><br>
+            <input type="text" th:field="*{photoUrl}" />
+        </p>
+        <p>
+            <label>Memory Details:</label><br>
+            <textarea th:field="*{description}" rows="5" cols="40" required 
+                      oninvalid="this.setCustomValidity('Please write your memory details')" 
+                      oninput="this.setCustomValidity('')"></textarea>
+        </p>
+        <p>
+            <label>Link to a Journey:</label><br>
+            <select th:field="*{journey.id}" required 
+                    oninvalid="this.setCustomValidity('Please select a journey')" 
+                    oninput="this.setCustomValidity('')">
+                <option value="">-- Select a Journey --</option>
+                <option th:each="journey : ${journeys}" 
+                        th:value="${journey.id}" 
+                        th:text="${journey.title}"></option>
+            </select>
+        </p>
+        <p>
+            <button type="submit">Save to Diary</button>
+        </p>
+    </form>
+</body>
+</html>

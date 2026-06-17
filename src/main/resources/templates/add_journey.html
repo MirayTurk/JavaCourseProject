@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>projectWorldDiary - Add Journey</title>
+</head>
+<body>
+    <h2>Add New Journey</h2>
+    
+    <form th:action="@{/journeys/save}" th:object="${journey}" method="post">
+        <p>
+            <label>Journey Title:</label><br>
+            <input type="text" th:field="*{title}" required 
+                   oninvalid="this.setCustomValidity('Please enter the journey title')" 
+                   oninput="this.setCustomValidity('')" />
+        </p>
+        <p>
+            <label>Start Date:</label><br>
+            <input type="date" th:field="*{startDate}" required 
+                   oninvalid="this.setCustomValidity('Please select a start date')" 
+                   oninput="this.setCustomValidity('')" />
+        </p>
+        <p>
+            <label>End Date:</label><br>
+            <input type="date" th:field="*{endDate}" />
+        </p>
+        <p>
+            <button type="submit">Save Journey</button>
+        </p>
+    </form>
+</body>
+</html>
