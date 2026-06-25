@@ -1,7 +1,7 @@
 package projectWorldDiary.model;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,8 +21,7 @@ public class Memory {
 	
 	private String title;
 	private String description;
-	private LocalDate memoryDate;
-	private String photoUrl;
+	private String imageUrl;
 	
 	@ManyToOne
 	@JoinColumn(name = "journey_id")
@@ -33,7 +32,7 @@ public class Memory {
 	private Location location;
 	
 	@ManyToMany
-	private ArrayList<Category> categories = new ArrayList<>();
+	private List<Category> categories = new ArrayList<>();
 
 	public Long getId() {
 		return id;
@@ -53,17 +52,11 @@ public class Memory {
 	public void setDescription(String description) {
 		this.description = description;
 	}
-	public LocalDate getMemoryDate() {
-		return memoryDate;
+	public String getImageUrl() {
+		return imageUrl;
 	}
-	public void setMemoryDate(LocalDate memoryDate) {
-		this.memoryDate = memoryDate;
-	}
-	public String getPhotoUrl() {
-		return photoUrl;
-	}
-	public void setPhotoUrl(String photoUrl) {
-		this.photoUrl = photoUrl;
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
 	}
 	public Location getLocation() {
 		return location;
@@ -71,10 +64,10 @@ public class Memory {
 	public void setLocation(Location location) {
 		this.location = location;
 	}
-	public ArrayList<Category> getCategories() {
+	public List<Category> getCategories() {
 		return categories;
 	}
-	public void setCategories(ArrayList<Category> categories) {
+	public void setCategories(List<Category> categories) {
 		this.categories = categories;
 	}
 	public Journey getJourney() {

@@ -2,7 +2,9 @@ package projectWorldDiary.model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -27,8 +29,8 @@ public class Journey {
 	
 	private User user;
 	
-	@OneToMany(mappedBy="journey")
-	private ArrayList<Memory> memories = new ArrayList<>(); 
+	@OneToMany(mappedBy="journey", cascade = CascadeType.ALL)
+	private List<Memory> memories = new ArrayList<>(); 
 
 	public Long getId() {
 		return id;
@@ -60,10 +62,10 @@ public class Journey {
 	public void setUser(User user) {
 		this.user = user;
 	}
-	public ArrayList<Memory> getMemories() {
+	public List<Memory> getMemories() {
 		return memories;
 	}
-	public void setMemories(ArrayList<Memory> memories) {
+	public void setMemories(List<Memory> memories) {
 		this.memories = memories;
 	}
 }

@@ -10,44 +10,48 @@
     <hr>
 
     <h2>Add New Memory</h2>
-    
     <form th:action="@{/memories/save}" th:object="${memory}" method="post">
-        <p>
-            <label>Title:</label><br>
-            <input type="text" th:field="*{title}" required 
-                   oninvalid="this.setCustomValidity('Please enter a title')" 
+        
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 120px; font-weight: bold;">Memory Title:</label>
+            <input type="text" th:field="*{title}" style="width: 200px; padding: 3px;" required 
+                   oninvalid="this.setCustomValidity('Please enter a memory title.')"
                    oninput="this.setCustomValidity('')" />
-        </p>
-        <p>
-            <label>Date:</label><br>
-            <input type="date" th:field="*{memoryDate}" required 
-                   oninvalid="this.setCustomValidity('Please select a date')" 
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 120px; font-weight: bold;">Photo Link:</label>
+            <input type="text" th:field="*{imageUrl}" placeholder="https://..." style="width: 200px; padding: 3px;" required 
+                   oninvalid="this.setCustomValidity('Please provide a photo link.')"
                    oninput="this.setCustomValidity('')" />
-        </p>
-        <p>
-            <label>Image Link (URL):</label><br>
-            <input type="text" th:field="*{photoUrl}" />
-        </p>
-        <p>
-            <label>Memory Details:</label><br>
-            <textarea th:field="*{description}" rows="5" cols="40" required 
-                      oninvalid="this.setCustomValidity('Please write your memory details')" 
-                      oninput="this.setCustomValidity('')"></textarea>
-        </p>
-        <p>
-            <label>Link to a Journey:</label><br>
-            <select th:field="*{journey.id}" required 
-                    oninvalid="this.setCustomValidity('Please select a journey')" 
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 120px; font-weight: bold;">Select Journey:</label>
+            <select th:field="*{journey}" style="width: 208px; padding: 3px;" required
+                    oninvalid="this.setCustomValidity('Please select a journey.')"
                     oninput="this.setCustomValidity('')">
-                <option value="">-- Select a Journey --</option>
-                <option th:each="journey : ${journeys}" 
-                        th:value="${journey.id}" 
-                        th:text="${journey.title}"></option>
+                <option value="" disabled selected>-- Choose a Journey --</option>
+                <option th:each="j : ${journeys}" 
+                        th:value="${j.id}" 
+                        th:text="${j.title}">
+                </option>
             </select>
-        </p>
-        <p>
-            <button type="submit">Save to Diary</button>
-        </p>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: inline-block; width: 120px; font-weight: bold;">Select Category:</label>
+            <select th:field="*{categories}" style="width: 208px; padding: 3px;" required
+                    oninvalid="this.setCustomValidity('Please select a category.')"
+                    oninput="this.setCustomValidity('')">
+                <option th:each="cat : ${allCategories}" 
+                        th:value="${cat.id}" 
+                        th:text="${cat.name}">
+                </option>
+            </select>
+        </div>
+        
+        <button type="submit" style="margin-top: 10px; padding: 5px 15px;">Save Memory</button>
     </form>
 </body>
 </html>

@@ -1,23 +1,46 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>projectWorldDiary - Journeys</title>
+    <title>projectWorldDiary - My Journeys</title>
 </head>
 <body>
-	<a th:href="@{/journeys}">Journeys</a> | 
-    <a th:href="@{/memories}">Memories</a>
-    <h1>My Journeys</h1>
-   
-    <a href="/journeys/add">Add New Journey</a>
-    
+    <a th:href="@{/journeys}">Journeys</a> | 
+    <a th:href="@{/memories}">Memories</a> |
+    <a th:href="@{/locations}">Locations</a>
     <hr>
-    <ul>
-        <li th:each="journey : ${journeys}">
-            <strong th:text="${journey.title}">Journey Title</strong>
-            (Start Date: <span th:text="${journey.startDate}"></span>)
-        </li>
-    </ul>
+
+    <h2>My Journeys</h2>
+
+    <a th:href="@{/journeys/add}" class="add-btn">+ Add New Journey</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Journey Title</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="journey : ${journeys}">
+                <td th:text="${journey.title}">Title</td>
+                <td th:text="${journey.startDate}">Start Date</td>
+                <td th:text="${journey.endDate}">End Date</td>
+                <td>
+                    <a th:href="@{/journeys/delete/{id}(id=${journey.id})}" 
+                       onclick="return confirm('Are you sure you want to delete this journey?');"
+                       class="delete-btn">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            
+            <tr th:if="${#lists.isEmpty(journeys)}">
+                <td colspan="4" style="text-align: center; color: gray;">No journeys added yet. Time to travel!</td>
+            </tr>
+        </tbody>
+    </table>
 
 </body>
 </html>

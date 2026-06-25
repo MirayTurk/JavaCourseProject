@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Account</title>
+	<style>
+	        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 50px; text-align: center; }
+	        .form-container { background: white; padding: 30px; border-radius: 10px; width: 300px; margin: auto; box-shadow: 0px 4px 6px rgba(0,0,0,0.1); }
+	        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+	        button { width: 100%; padding: 10px; background-color: #2c3e50; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+	        button:hover { background-color: #1a252f; }
+	        .error { color: white; background-color: #ff4c4c; padding: 10px; margin-bottom: 15px; border-radius: 5px; font-weight: bold; }
+	    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Create Account</h2>
+        
+        <div th:if="${errorMessage}" class="error">
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <form th:action="@{/register}" th:object="${user}" method="post">
+            
+            <input type="text" th:field="*{username}" placeholder="Username" />
+            
+            <input type="text" th:field="*{email}" placeholder="Email Address" />
+            
+            <input type="password" th:field="*{password}" placeholder="Password (Min. 6 chars)" />
+            
+            <button type="submit">Sign Up to Add Journey</button>
+        </form>
+    </div>
+
+</body>
+</html>

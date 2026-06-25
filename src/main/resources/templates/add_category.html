@@ -1,0 +1,5 @@
+<form th:action="@{/categories/save}" th:object="${category}" method="post">
+    <label>Category name:</label>
+    <input type="text" th:field="*{name}" required />
+    <button type="submit">save</button>
+</form>

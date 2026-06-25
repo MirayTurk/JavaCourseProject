@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>projectWorldDiary - Locations</title>
+</head>
+<body>
+    <a th:href="@{/journeys}">Journeys</a> | 
+    <a th:href="@{/memories}">Memories</a> |
+    <a th:href="@{/locations}">Locations</a>
+    <hr>
+
+    <h2>Visited Locations</h2>
+
+    <ul>
+        <li th:each="journey : ${journeys}">
+            <b th:text="${journey.title}">Location Name</b>
+        </li>
+    </ul>
+
+    <div th:if="${#lists.isEmpty(journeys)}">
+        <p style="color: gray;">No locations visited yet. Time to travel!</p>
+    </div>
+
+</body>
+</html>

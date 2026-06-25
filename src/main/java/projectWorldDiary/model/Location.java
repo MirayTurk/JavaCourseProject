@@ -1,7 +1,7 @@
 package projectWorldDiary.model;
 
 import java.util.ArrayList;
-
+import java.util.List;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -20,7 +20,7 @@ public class Location {
 	private String country;
 	
 	@OneToMany(mappedBy="location")
-	private ArrayList<Memory> memories = new ArrayList<>();
+	private List<Memory> memories = new ArrayList<>();
 
 	public Long getId() {
 		return id;
@@ -42,10 +42,10 @@ public class Location {
 		this.country = country;
 	}
 
-	public ArrayList<Memory> getMemories() {
+	public List<Memory> getMemories() {
 		return  memories;
 	}
-	public void setMemories(ArrayList<Memory> memories) {
+	public void setMemories(List<Memory> memories) {
 		this.memories = memories;
 	}
 }
